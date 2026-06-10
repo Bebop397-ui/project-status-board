@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Status Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">PSB</span>
+      <div class="brand-text">
+        <h1>Project Status Board</h1>
+        <p id="scan-meta">No folder connected</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="btn-connect" class="btn btn-primary">Connect projects folder</button>
+      <button id="btn-rescan" class="btn" hidden>Rescan</button>
+      <label class="btn" id="fallback-picker-label" hidden>
+        Choose folder
+        <input type="file" id="fallback-picker" webkitdirectory multiple hidden />
+      </label>
+      <button id="btn-sample" class="btn btn-ghost">Load sample data</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Empty / welcome state -->
+    <section id="empty-state" class="empty-state">
+      <div class="empty-card">
+        <h2>Point this board at your projects folder</h2>
+        <p>
+          Each subfolder is treated as a project. The board scans for quote
+          logs, submittal logs, and RFI logs (Excel or CSV) inside each one
+          and shows you where everything stands.
+        </p>
+        <p class="fine-print">
+          Everything runs in your browser. Your files are read in place and
+          never uploaded anywhere.
+        </p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" data-action="connect">Connect projects folder</button>
+          <button class="btn btn-ghost" data-action="sample">Or load sample data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reconnect prompt (returning visit) -->
+    <section id="reconnect-state" class="empty-state" hidden>
+      <div class="empty-card">
+        <h2>Welcome back</h2>
+        <p>Reconnect to <strong id="reconnect-name"></strong> to refresh your dashboard.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" data-action="reconnect">Reconnect &amp; scan</button>
+          <button class="btn btn-ghost" data-action="connect">Choose a different folder</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" hidden>
+      <div class="summary-strip" id="summary-strip"></div>
+      <div id="attention-section"></div>
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid" id="project-grid"></div>
+      <div id="parse-notes"></div>
+    </section>
+
+    <!-- Project detail overlay -->
+    <div id="detail-overlay" class="overlay" hidden>
+      <div class="detail-panel">
+        <div class="detail-header">
+          <div>
+            <h2 id="detail-title"></h2>
+            <p id="detail-sub" class="detail-sub"></p>
+          </div>
+          <button class="btn btn-ghost" id="btn-close-detail">Close</button>
+        </div>
+        <div class="tabs" id="detail-tabs"></div>
+        <div class="table-wrap" id="detail-table"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Runs entirely in your browser — no data leaves your computer.</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
